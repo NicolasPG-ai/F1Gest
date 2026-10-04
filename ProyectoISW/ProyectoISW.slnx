@@ -1,11 +1,14 @@
 <Solution>
   <Folder Name="/Library/">
-    <Project Path="ClassLibrary/ClassLibrary.csproj" />
+    <Project Path="ClassLibrary/ClassLibrary.csproj" Id="0c3a9af2-81e0-4bce-8622-5224228246a9" />
   </Folder>
   <Folder Name="/Presentation/">
     <File Path="Class1.cs" />
   </Folder>
   <Folder Name="/Testing/">
     <File Path="Class2.cs" />
+  </Folder>
+  <Folder Name="/Testing/Lab1/">
+    <Project Path="HelloWorldApp/HelloWorldApp.csproj" Id="7d4ce9e7-5c28-48b0-bda6-49d74111333f" />
   </Folder>
 </Solution>
