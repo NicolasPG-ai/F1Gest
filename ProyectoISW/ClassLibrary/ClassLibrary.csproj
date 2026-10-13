@@ -41,9 +41,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="BussinessLogic\Class1.cs" />
+    <Compile Include="BusinessLogic\Class1.cs" />
+    <Compile Include="BusinessLogic\Entities\TemporalBL.cs" />
     <Compile Include="Persistence\Class1.cs" />
+    <Compile Include="Persistence\Entities\TemporalPersistence.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
