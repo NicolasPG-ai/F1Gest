@@ -1,6 +1,6 @@
 <Solution>
   <Folder Name="/Library/">
-    <Project Path="ClassLibrary/ClassLibrary.csproj" Id="0c3a9af2-81e0-4bce-8622-5224228246a9" />
+    <Project Path="ClassLibrary/F1GestLib.csproj" Id="0c3a9af2-81e0-4bce-8622-5224228246a9" />
   </Folder>
   <Folder Name="/Presentation/">
     <File Path="Class1.cs" />

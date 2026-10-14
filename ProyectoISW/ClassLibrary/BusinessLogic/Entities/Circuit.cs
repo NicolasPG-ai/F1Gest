@@ -4,9 +4,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ClassLibrary.BusinessLogic.Entities
+namespace F1Gest.Entities
 {
-    internal class TemporalBL
+    public partial class Circuit
     {
     }
 }
+

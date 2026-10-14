@@ -4,9 +4,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ClassLibrary
+namespace F1Gest.Entities
 {
-    public class Class1
+    public partial class Penalty
     {
     }
 }
+

@@ -4,9 +4,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ClassLibrary.Persistence
+namespace F1Gest.Entities
 {
-    internal class Class1
+    public partial class Circuit
     {
     }
 }
+

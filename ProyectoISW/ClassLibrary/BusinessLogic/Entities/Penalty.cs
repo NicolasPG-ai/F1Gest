@@ -4,9 +4,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ClassLibrary.Persistence.Entities
+namespace F1Gest.Entities
 {
-    internal class TemporalPersistence
+    public partial class Penalty
     {
     }
 }
+
