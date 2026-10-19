@@ -8,6 +8,12 @@ namespace F1Gest.Entities
 {
     public partial class Penalty
     {
+        public int id { get; set; }
+        public PenaltyApplication Application { get; set; }
+        public bool ServedDuringRace { get; set; }
+        public PenaltyType Type { get; set; }
+
+        public virtual Noted NotedEvent { get; set; }
     }
 }
 
