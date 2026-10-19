@@ -8,6 +8,11 @@ namespace F1Gest.Entities
 {
     public partial class Team
     {
+        public string Headquarter { get; set; }
+        public string Name { get; set; }
+        public string TeamPrincipal { get; set; }
+
+        public virtual ICollection<Contract> Contracts { get; set; }
     }
 }
 
