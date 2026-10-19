@@ -8,6 +8,17 @@ namespace F1Gest.Entities
 {
     public partial class Participation
     {
+        //Atributos
+        public int Id { get; set; }
+        public int FinalRacePosition { get; set; }
+        public DateTime? RaceTime { get; set; }
+        public ResultStatus Status { get; set; }
+        public int Points { get; set; }
+        //Objetos
+        public virtual Race Race { get; set; }
+        public virtual Contract Contract { get; set; }
+        public virtual ICollection<Event> Events { get; set; }
+        public virtual ICollection<Penalty> Penalties { get; set; }
     }
 }
 

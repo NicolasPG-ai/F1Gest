@@ -8,6 +8,16 @@ namespace F1Gest.Entities
 {
     public partial class Race
     {
+        //Atributos
+        public int Id { get; set; }
+        public int Laps { get; set; }
+        public DateTime Date { get; set; }
+        //Objetos
+        public virtual F1Championship Championship { get; set; }
+        public virtual Circuit Circuit { get; set; }
+        public virtual ICollection<Participation> Participations { get; set; }
+        public virtual ICollection<Event> Events { get; set; }
+
     }
 }
 
