@@ -14,6 +14,7 @@ namespace F1Gest.Entities
         public PenaltyType Type { get; set; }
 
         public virtual Noted NotedEvent { get; set; }
+        public virtual Participation Participation { get; set; }
     }
 }
 
