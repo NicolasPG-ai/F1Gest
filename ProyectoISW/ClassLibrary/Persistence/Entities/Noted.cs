@@ -6,8 +6,13 @@ using System.Threading.Tasks;
 
 namespace F1Gest.Entities
 {
-    public partial class Noted
+    public partial class Noted : Event
     {
+        // Propiedades propias
+        public IncidentType IncidentType { get; set; }
+        public UnderInvestigation Investigated { get; set; }
+
+        // Relaciones
+        public virtual Penalty Penalty { get; set; }
     }
 }
-
