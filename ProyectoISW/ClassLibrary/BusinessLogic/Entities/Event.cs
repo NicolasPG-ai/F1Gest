@@ -21,7 +21,7 @@ namespace F1Gest.Entities
             this.Description = description;
             this.Lap = lap;
             this.TimeStamp = timeStamp;
-            this.race = race;
+            this.Race = race;
         }
     }
 }
