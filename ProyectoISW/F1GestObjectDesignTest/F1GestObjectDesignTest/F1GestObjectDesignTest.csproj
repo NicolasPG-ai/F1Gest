@@ -15,7 +15,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\F1GestLib\F1GestLib.csproj" />
+    <ProjectReference Include="..\..\ClassLibrary\F1GestLib.csproj" />
   </ItemGroup>
 
 </Project>
