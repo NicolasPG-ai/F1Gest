@@ -14,12 +14,12 @@ namespace F1Gest.Entities
             Penalties = new List<Penalty>();
         }
 
-        public Participation(int finalRacePosition, int points, ResultStatus status, Contract contract, Race race) : this()
+        public Participation(Contract contract, Race race) : this()
         {
             // No se asigna Id: lo dará EF
-            this.FinalRacePosition = finalRacePosition;
-            this.Points = points;
-            this.Status = status; // this.Status = ResultStatus.None depende si se define por parámetro o por constructor
+            this.FinalRacePosition = 0;
+            this.Points = 0;
+            this.Status = ResultStatus.None;
             this.RaceTime = null;
 
             // Relaciones a 1
