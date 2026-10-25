@@ -8,6 +8,7 @@ namespace F1Gest.Entities
 {
     public partial class Contract
     {
+        
         public DateTime EndContract { get; set; }
         public int Id { get; set; }
         public DriverRole Role { get; set; }

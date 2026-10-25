@@ -22,6 +22,14 @@ namespace F1Gest.Entities
             this.Driver = driver;
             this.Team = team;
         }
+
+        public void ValidateDates()
+        {
+            if (DateTime.Now < Start || DateTime.Now > EndContract)
+            {
+                throw new F1Gest.Services.ServiceException("La fecha actual está fuera del periodo del contrato.");
+            }
+        }
     }
 }
 

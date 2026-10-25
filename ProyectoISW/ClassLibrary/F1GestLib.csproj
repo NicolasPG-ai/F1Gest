@@ -68,6 +68,7 @@
     <Compile Include="Persistence\Entities\Team.cs" />
     <Compile Include="Persistence\Entities\UnderInvestigation.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Services\ServiceException.cs" />
   </ItemGroup>
   <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

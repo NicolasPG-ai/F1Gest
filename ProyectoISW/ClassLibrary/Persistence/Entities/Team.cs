@@ -8,6 +8,7 @@ namespace F1Gest.Entities
 {
     public partial class Team
     {
+        public double AnnualBudget { get; set; }
         public string Headquarter { get; set; }
         public string Name { get; set; }
         public string TeamPrincipal { get; set; }
