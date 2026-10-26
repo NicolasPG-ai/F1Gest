@@ -13,14 +13,20 @@ namespace F1Gest.Entities
         }
 
 
-        public Penalty(PenaltyApplication application, bool servedDuringRace, PenaltyType type, Noted notedEvent, Participation participation)
+
+        public Penalty(
+            PenaltyApplication application,
+            PenaltyType type,
+            Noted notedEvent,
+            Participation participation)
         {
-            this.Application = application;
-            this.ServedDuringRace = servedDuringRace;
-            this.Type = type;
-            this.NotedEvent = notedEvent;
-            this.Participation = participation;
+            Application = application;
+            Type = type;
+            NotedEvent = notedEvent;
+            Participation = participation;
+            ServedDuringRace = false;
         }
+
 
     }
 }
