@@ -1,11 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-
-using System;
-using System.Collections.Generic;
 
 namespace F1Gest.Entities
 {
@@ -13,6 +11,8 @@ namespace F1Gest.Entities
     {
         // Propiedades propias
         public string Description { get; set; }
+
+        [Key]
         public int Id { get; set; }
         public int Lap { get; set; }
         public DateTime TimeStamp { get; set; }
@@ -20,5 +20,18 @@ namespace F1Gest.Entities
         // Relaciones
         public virtual ICollection<Participation> InvolvedParticipants { get; set; }
         public virtual Race Race { get; set; }
+
+        
+        public void AddParticipant(Participation aParticipation)
+        {
+            if (InvolvedParticipants == null)
+            {
+                InvolvedParticipants = new List<Participation>();
+            }
+            if (aParticipation != null && !InvolvedParticipants.Contains(aParticipation))
+            {
+                InvolvedParticipants.Add(aParticipation);
+            }
+        }
     }
 }
