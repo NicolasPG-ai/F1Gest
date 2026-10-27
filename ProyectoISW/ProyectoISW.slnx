@@ -7,6 +7,7 @@
   </Folder>
   <Folder Name="/Testing/">
     <File Path="Class2.cs" />
+    <Project Path="DBTest/DBTest.csproj" Id="fdcdbc49-1248-4ed5-9be3-29d233de1543" />
     <Project Path="F1GestObjectDesignTest/F1GestObjectDesignTest/F1GestObjectDesignTest.csproj" Id="bbe806a5-5479-45b0-9844-2921b7625f59" />
   </Folder>
   <Folder Name="/Testing/Lab1/">
