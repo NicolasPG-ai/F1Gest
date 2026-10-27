@@ -15,6 +15,7 @@ namespace F1Gest.Entities
         public bool ServedDuringRace { get; set; }
         public PenaltyType Type { get; set; }
 
+        [Required]
         public virtual Noted NotedEvent { get; set; }
         public virtual Participation Participation { get; set; }
     }
