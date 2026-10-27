@@ -89,7 +89,6 @@ namespace _3_DBTest
             dal.Commit();
 
             Console.WriteLine("\n// CREACIÓN DEL CIRCUITO DE SHANGHÁI");
-
             Circuit cShanghai = new Circuit("China", 5.451, "Shanghai");
             dal.Insert<Circuit>(cShanghai);
             dal.Commit();
