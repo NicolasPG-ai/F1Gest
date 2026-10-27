@@ -14,8 +14,8 @@ namespace F1Gest.Entities
         }
 
         // Constructor con parámetros (Padre primero, luego propios alfabéticamente)
-        public Noted(string description, int lap, DateTime timeStamp, Race race, IncidentType incidentType, UnderInvestigation investigated)
-            : base(description, lap, timeStamp, race)
+        public Noted(string description, int lap, DateTime timeStamp, IncidentType incidentType = IncidentType.None, Race race = null, UnderInvestigation investigated = UnderInvestigation.None)
+    : base(description, lap, timeStamp, race)
         {
             this.IncidentType = incidentType;
             this.Investigated = investigated;

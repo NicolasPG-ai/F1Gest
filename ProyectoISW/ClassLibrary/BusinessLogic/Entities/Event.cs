@@ -11,7 +11,7 @@ namespace F1Gest.Entities
     {
         // Constructor sin parámetros: inicializa colecciones
         public Event()
-        {
+        {      
             InvolvedParticipants = new List<Participation>();
         }
 
