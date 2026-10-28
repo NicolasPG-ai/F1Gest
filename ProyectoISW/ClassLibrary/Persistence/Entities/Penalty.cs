@@ -17,6 +17,7 @@ namespace F1Gest.Entities
 
         [Required]
         public virtual Noted NotedEvent { get; set; }
+        [Required]
         public virtual Participation Participation { get; set; }
     }
 }

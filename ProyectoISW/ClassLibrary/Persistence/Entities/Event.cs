@@ -19,6 +19,7 @@ namespace F1Gest.Entities
 
         // Relaciones
         public virtual ICollection<Participation> InvolvedParticipants { get; set; }
+        [Required]
         public virtual Race Race { get; set; }
 
         
