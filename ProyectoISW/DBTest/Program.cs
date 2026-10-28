@@ -92,6 +92,85 @@ namespace _3_DBTest
             Circuit cShanghai = new Circuit("China", 5.451, "Shanghai");
             dal.Insert<Circuit>(cShanghai);
             dal.Commit();
+
+            Console.WriteLine("\n// CREACIÓN DE LA CARRERA DE SHANGHÁI");
+            Race rShanghai = new Race(new DateTime(2026, 3, 15), 56, f12026, cShanghai);
+            dal.Insert<Race>(rShanghai);
+            dal.Commit();
+
+            Console.WriteLine("\n// CREACIÓN DEL EQUIPO RED BULL RACING");
+            Team redBull = new Team("Milton Keynes", "Red Bull Racing", "Responsable del equipo");
+            dal.Insert<Team>(redBull);
+            dal.Commit();
+
+            Console.WriteLine("\n// CREACIÓN DEL PILOTO MAX VERSTAPPEN");
+            Driver verstappen = new Driver("VER", "Max Verstappen", "Neerlandesa", 3);
+            dal.Insert<Driver>(verstappen);
+            dal.Commit();
+
+            Console.WriteLine("\n// CREACIÓN DEL CONTRATO COMO PILOTO PRINCIPAL");
+            Contract contrato = new Contract(
+                new DateTime(2026, 12, 31),
+                DriverRole.Main,
+                new DateTime(2026, 1, 1),
+                verstappen,
+                redBull);
+            dal.Insert<Contract>(contrato);
+            dal.Commit();
+
+            Console.WriteLine("\n// CREACIÓN DE LA PARTICIPACIÓN EN ALBERT PARK");
+            Participation participacion = new Participation(contrato, rAlbert);
+            dal.Insert<Participation>(participacion);
+            dal.Commit();
+
+            Console.WriteLine("\n// CREACIÓN DEL EVENTO DE INICIO DE CARRERA");
+            Event inicio = new Event(
+                "Inicio de carrera",
+                0,
+                new DateTime(2026, 3, 8, 15, 0, 0),
+                rAlbert);
+            inicio.AddParticipant(participacion);
+            dal.Insert<Event>(inicio);
+            dal.Commit();
+
+            Console.WriteLine("\n// CREACIÓN DEL EVENTO DE PASO POR META");
+            Event pasoPorMeta = new Event(
+                "Paso por meta",
+                1,
+                new DateTime(2026, 3, 8, 15, 2, 0),
+                rAlbert);
+            pasoPorMeta.AddParticipant(participacion);
+            dal.Insert<Event>(pasoPorMeta);
+            dal.Commit();
+
+            Console.WriteLine("\n// CREACIÓN DEL EVENTO ANOTADO: SALIDA DE PISTA");
+            Noted salidaDePista = new Noted(
+                "Salida de pista de Max Verstappen",
+                12,
+                new DateTime(2026, 3, 8, 15, 24, 0),
+                IncidentType.OffTrack,
+                rAlbert);
+            salidaDePista.AddParticipant(participacion);
+            dal.Insert<Noted>(salidaDePista);
+            dal.Commit();
+
+            Console.WriteLine("\n// INVESTIGACIÓN DEL EVENTO ANOTADO");
+            salidaDePista.Investigated = UnderInvestigation.Yes;
+            dal.Commit();
+
+            Console.WriteLine("\n// CREACIÓN DE LA PENALIZACIÓN DE CINCO SEGUNDOS");
+            Penalty penalizacion = new Penalty(
+                PenaltyApplication.Driver,
+                PenaltyType.FiveSeconds,
+                salidaDePista,
+                participacion);
+            dal.Insert<Penalty>(penalizacion);
+            dal.Commit();
+
+            Console.WriteLine("\n// PENALIZACIÓN CUMPLIDA DURANTE LA CARRERA");
+            penalizacion.ServedDuringRace = true;
+            dal.Commit();
+
             //
             // Populate here the rest of the database
             //
