@@ -1,0 +1,45 @@
+﻿
+using System;
+using System.Collections.Generic;
+using F1Gest.Entities;
+
+namespace F1Gest.Services
+{
+    public interface IF1GestService
+    {
+        // CU1 - Pablo: Nuevo piloto
+        Driver CreateDriver(string code, string name,
+            string nationality, int number);
+
+        // CU2 - Pablo: Contratar piloto
+        Contract HireDriver(string driverCode, string teamName,
+            DateTime start, DateTime endContract, DriverRole role);
+
+        // CU3 - Luis: Inscribir o quitar piloto
+        void SetRaceRegistration(int raceId,
+            string driverCode, bool register);
+
+        // CU4 - Airam: Añadir evento
+        Event AddEvent(int raceId, string description,
+            int lap, DateTime timeStamp,
+            IncidentType incidentType,
+            IEnumerable<int> participationIds);
+
+        // CU5 - Airam: Revisar evento
+        void ReviewEvent(int notedEventId,
+            UnderInvestigation decision);
+
+        // CU6 - Nico: Investigar evento
+        Penalty InvestigateEvent(int notedEventId,
+            int participationId, bool sanctionRequired,
+            PenaltyApplication application, PenaltyType type);
+
+        // CU7 - Nico: Castigar evento
+        Penalty PunishEvent(int notedEventId,
+            int participationId, PenaltyApplication application,
+            PenaltyType type);
+
+        // CU8 - Marcos: Listar sanciones de una carrera
+        IEnumerable<Penalty> GetRacePenalties(int raceId);
+    }
+}
