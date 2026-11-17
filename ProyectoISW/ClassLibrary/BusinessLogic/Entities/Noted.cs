@@ -20,6 +20,19 @@ namespace F1Gest.Entities
             this.IncidentType = incidentType;
             this.Investigated = investigated;
         }
+
+        public bool IsPendingSanction()
+        {
+            return this.Investigated == UnderInvestigation.Yes && this.Penalty == null;
+        }
+
+        public bool InvolvesParticipation(int participationId)
+        {
+            return this.InvolvedParticipants != null &&
+                   this.InvolvedParticipants.Any(p => p.Id == participationId);
+        }
     }
+
+
 }
 
