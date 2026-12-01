@@ -7,6 +7,7 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using F1Gest.Services;
 
 namespace _3_DBTest
 {
@@ -62,12 +63,44 @@ namespace _3_DBTest
 
             CreateSampleDB(dal);
             PrintSampleDB(dal);
+
+            // PRUEBA CU8 - Listado de sanciones
+            F1GestService service = new F1GestService(dal);
+
+            Race race = dal.GetAll<Race>()
+                .FirstOrDefault(r => r.Circuit.Name == "Albert Park");
+
+            if (race == null)
+            {
+                throw new Exception("No se encontró la carrera.");
+            }
+
+            var penalties = service.GetRacePenalties(race.Id).ToList();
+
+            Console.WriteLine("\n=== PRUEBA CU8 ===");
+            Console.WriteLine("Número de sanciones: " + penalties.Count);
+
+            foreach (Penalty p in penalties)
+            {
+                Console.WriteLine("Piloto: " +
+                    p.Participation.Contract.Driver.Code);
+                Console.WriteLine("Vuelta: " + p.NotedEvent.Lap);
+                Console.WriteLine("Descripción: " +
+                    p.NotedEvent.Description);
+                Console.WriteLine("Tipo: " + p.Type);
+                Console.WriteLine("Cumplida: " + p.ServedDuringRace);
+            }
+
         }
 
 
         private void CreateSampleDB(IDAL dal)
         {
+            Console.WriteLine("ANTES de borrar la BD");
+
             dal.RemoveAllData();
+
+            Console.WriteLine("DESPUÉS de borrar la BD");
 
             Console.WriteLine("CREANDO LOS DATOS Y ALMACENANDOLOS EN LA BD");
             Console.WriteLine("===========================================");
