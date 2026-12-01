@@ -89,18 +89,151 @@ namespace _3_DBTest
                     p.NotedEvent.Description);
                 Console.WriteLine("Tipo: " + p.Type);
                 Console.WriteLine("Cumplida: " + p.ServedDuringRace);
+                Console.WriteLine("Instante: " +
+                    p.NotedEvent.TimeStamp);
+                Console.WriteLine("Aplicación: " +
+                    p.Application);
             }
+
+
+            // PRUEBA 2: Carrera sin sanciones
+            Console.WriteLine("\n=== CU8: CARRERA SIN SANCIONES ===");
+
+            Race shanghai = dal.GetAll<Race>()
+                .FirstOrDefault(r => r.Circuit.Name == "Shanghai");
+
+            if (shanghai == null)
+                throw new Exception("No existe la carrera de Shanghai.");
+
+            var sinSanciones = service.GetRacePenalties(shanghai.Id).ToList();
+
+            Console.WriteLine("Sanciones: " + sinSanciones.Count);
+            Console.WriteLine(sinSanciones.Count == 0 ? "OK" : "FALLO");
+
+
+            // PRUEBA 3: Carrera inexistente
+            Console.WriteLine("\n=== CU8: CARRERA INEXISTENTE ===");
+
+            try
+            {
+                service.GetRacePenalties(-1).ToList();
+                Console.WriteLine("FALLO: No se lanzó la excepción.");
+            }
+            catch (ServiceException ex)
+            {
+                Console.WriteLine("OK: " + ex.Message);
+            }
+
+
+            Console.WriteLine("\n=== CU8: ORDEN CRONOLOGICO ===");
+
+            // Utilizamos la participación existente de Verstappen
+            Participation piloto = penalties.First().Participation;
+
+            // Creamos primero una sanción a las 15:40
+            Noted eventoTarde = new Noted(
+                "Incidente en vuelta 20",
+                20,
+                new DateTime(2026, 3, 8, 15, 40, 0),
+                IncidentType.Collision,
+                race);
+
+            eventoTarde.AddParticipant(piloto);
+            dal.Insert<Noted>(eventoTarde);
+            dal.Commit();
+
+            Penalty sancionTarde = new Penalty(
+                PenaltyApplication.Driver,
+                PenaltyType.TenSeconds,
+                eventoTarde,
+                piloto);
+
+            dal.Insert<Penalty>(sancionTarde);
+            dal.Commit();
+
+            // Después creamos una sanción anterior, a las 15:10
+            Noted eventoTemprano = new Noted(
+                "Incidente en vuelta 5",
+                5,
+                new DateTime(2026, 3, 8, 15, 10, 0),
+                IncidentType.OffTrack,
+                race);
+
+            eventoTemprano.AddParticipant(piloto);
+            dal.Insert<Noted>(eventoTemprano);
+            dal.Commit();
+
+            Penalty sancionTemprana = new Penalty(
+                PenaltyApplication.Driver,
+                PenaltyType.FiveSeconds,
+                eventoTemprano,
+                piloto);
+
+            dal.Insert<Penalty>(sancionTemprana);
+            dal.Commit();
+
+            // Consultamos mediante nuestro CU8
+            var resultado = service.GetRacePenalties(race.Id).ToList();
+
+            foreach (Penalty p in resultado)
+            {
+                Console.WriteLine(
+                    p.NotedEvent.TimeStamp.ToString("HH:mm") +
+                    " - " + p.NotedEvent.Description);
+            }
+
+            // Comprobamos cantidad y orden
+            bool ordenCorrecto =
+                resultado.Count == 3 &&
+                resultado[0].NotedEvent.TimeStamp.Hour == 15 &&
+                resultado[0].NotedEvent.TimeStamp.Minute == 10 &&
+                resultado[1].NotedEvent.TimeStamp.Minute == 24 &&
+                resultado[2].NotedEvent.TimeStamp.Minute == 40;
+
+            Console.WriteLine(ordenCorrecto
+                ? "OK: Sanciones ordenadas correctamente"
+                : "FALLO: Orden o cantidad incorrectos");
+
+
+
+            Console.WriteLine("\n=== CU8: SIN ACCION SANCIONADORA ===");
+
+            Noted eventoSinCastigo = new Noted(
+                "Incidente sin sancion",
+                25,
+                new DateTime(2026, 3, 8, 15, 50, 0),
+                IncidentType.Collision,
+                race);
+
+            eventoSinCastigo.AddParticipant(piloto);
+            dal.Insert<Noted>(eventoSinCastigo);
+            dal.Commit();
+
+            Penalty sinCastigo = new Penalty(
+                PenaltyApplication.None,
+                PenaltyType.NoFurtherAction,
+                eventoSinCastigo,
+                piloto);
+
+            dal.Insert<Penalty>(sinCastigo);
+            dal.Commit();
+
+            var sancionesFinales = service.GetRacePenalties(race.Id).ToList();
+
+            Console.WriteLine("Sanciones encontradas: " +
+                sancionesFinales.Count);
+
+            Console.WriteLine(sancionesFinales.Count == 3
+                ? "OK: NoFurtherAction excluido correctamente"
+                : "FALLO: Se han incluido eventos sin sancion");
 
         }
 
 
         private void CreateSampleDB(IDAL dal)
         {
-            Console.WriteLine("ANTES de borrar la BD");
 
             dal.RemoveAllData();
-
-            Console.WriteLine("DESPUÉS de borrar la BD");
 
             Console.WriteLine("CREANDO LOS DATOS Y ALMACENANDOLOS EN LA BD");
             Console.WriteLine("===========================================");
