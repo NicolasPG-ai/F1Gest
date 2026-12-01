@@ -100,6 +100,26 @@ namespace F1Gest.Services
 
             return notedEvent;
         }
+
+        public IEnumerable<Race> GetAllRaces()
+        {
+            return dal.GetAll<Race>().OrderBy(r => r.Date).ToList();
+        }
+
+        public IEnumerable<Noted> GetPendingInvestigatedEvents(int raceId)
+        {
+            if (!dal.Exists<Race>(raceId))
+            {
+                throw new ServiceException("La carrera indicada no existe.");
+            }
+
+            return dal.GetWhere<Noted>(e =>
+                    e.Race.Id == raceId &&
+                    e.Investigated == UnderInvestigation.Yes &&
+                    e.Penalty == null)
+                .OrderBy(e => e.TimeStamp)
+                .ToList();
+        }
     }
 }
 

@@ -51,5 +51,9 @@ namespace F1Gest.Services
 
         // CU8 - Marcos: Listar sanciones de una carrera
         IEnumerable<Penalty> GetRacePenalties(int raceId);
+
+        // Consultas auxiliares para CU6 y CU7
+        IEnumerable<Race> GetAllRaces();
+        IEnumerable<Noted> GetPendingInvestigatedEvents(int raceId);
     }
 }
