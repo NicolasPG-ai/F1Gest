@@ -7,6 +7,16 @@ namespace F1Gest.Services
 {
     public interface IF1GestService
     {
+
+        // Borrar todos los datos de la BD
+        void RemoveAllData();
+
+        // Guardar los cambios pendientes en la BD
+        void Commit();
+
+        // Crear los datos iniciales del sistema
+        void DBInitialization();
+
         // CU1 - Pablo: Nuevo piloto
         Driver CreateDriver(string code, string name,
             string nationality, int number);

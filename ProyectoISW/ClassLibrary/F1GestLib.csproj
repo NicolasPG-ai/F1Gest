@@ -65,6 +65,7 @@
     <Compile Include="BusinessLogic\Services\F1GestService.Contratos.cs" />
     <Compile Include="BusinessLogic\Services\F1GestService.cs" />
     <Compile Include="BusinessLogic\Services\F1GestService.Eventos.cs" />
+    <Compile Include="BusinessLogic\Services\F1GestService.Inicializacion.cs" />
     <Compile Include="BusinessLogic\Services\F1GestService.Participaciones.cs" />
     <Compile Include="BusinessLogic\Services\F1GestService.Sanciones.cs" />
     <Compile Include="BusinessLogic\Services\IF1GestService.cs" />
