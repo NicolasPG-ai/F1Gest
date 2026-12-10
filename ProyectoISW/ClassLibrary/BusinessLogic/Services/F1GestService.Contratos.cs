@@ -7,6 +7,13 @@ namespace F1Gest.Services
 {
     public partial class F1GestService
     {
+        public IEnumerable<Team> GetAllTeams()
+        {
+            return dal.GetAll<Team>()
+                .OrderBy(t => t.Name)
+                .ToList();
+        }
+
         public IEnumerable<Driver> GetFreeDriversToday()
         {
             DateTime today = DateTime.Today;

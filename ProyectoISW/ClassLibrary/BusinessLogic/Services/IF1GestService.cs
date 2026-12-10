@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Collections.Generic;
 using F1Gest.Entities;
 
@@ -24,6 +23,9 @@ namespace F1Gest.Services
         // CU2 - Pablo: Contratar piloto
         Contract HireDriver(string driverCode, string teamName,
             DateTime start, DateTime endContract, DriverRole role);
+
+        IEnumerable<Team> GetAllTeams();
+        IEnumerable<Driver> GetFreeDriversToday();
 
         // CU3 - Luis: Inscribir o quitar piloto
         void SetRaceRegistration(int raceId,
