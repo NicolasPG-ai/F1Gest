@@ -12,21 +12,18 @@ namespace F1Gest.Services
             DateTime today = DateTime.Today;
 
             return dal.GetAll<Driver>()
-                .Where(d => !d.Contracts.Any(c => c.Start <= today && c.EndContract >= today))
+                .Where(d => d.Contracts == null || !d.Contracts.Any(c => c.Start <= today && c.EndContract >= today))
                 .ToList();
         }
 
         public Driver CreateDriver(string code, string name, string nationality, int number)
         {
-            var driver = dal.GetWhere<Driver>(d => d.Code == code).FirstOrDefault();
+            if (dal.GetWhere<Driver>(d => d.Code == code).Any())
+                throw new ServiceException("Ya existe un piloto con el código " + code + ".");
 
-            if (driver == null)
-            {
-                driver = new Driver(code, name, nationality, number);
-                dal.Insert(driver);
-                dal.Commit();
-            }
-
+            Driver driver = new Driver(code, name, nationality, number);
+            dal.Insert(driver);
+            dal.Commit();
             return driver;
         }
 
@@ -42,6 +39,17 @@ namespace F1Gest.Services
             if (driver == null)
             {
                 throw new ServiceException("El piloto no existe. Debes crearlo primero.");
+            }
+
+            DateTime today = DateTime.Today;
+            if (start.Date > today || endContract.Date < today)
+            {
+                throw new ServiceException("El contrato debe incluir el día de hoy.");
+            }
+
+            if (driver.Contracts != null && driver.Contracts.Any(c => c.Start <= today && c.EndContract >= today))
+            {
+                throw new ServiceException("El piloto ya tiene un contrato en vigor.");
             }
 
             var contract = new Contract(endContract, role, start, driver, team);
