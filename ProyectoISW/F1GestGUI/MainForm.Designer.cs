@@ -84,9 +84,10 @@
             // 
             // btnListPenalties
             // 
+            this.btnListPenalties.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnListPenalties.Location = new System.Drawing.Point(30, 215);
             this.btnListPenalties.Name = "btnListPenalties";
-            this.btnListPenalties.Size = new System.Drawing.Size(240, 40);
+            this.btnListPenalties.Size = new System.Drawing.Size(300, 40);
             this.btnListPenalties.TabIndex = 3;
             this.btnListPenalties.Text = "Listado de sanciones";
             this.btnListPenalties.UseVisualStyleBackColor = true;
@@ -94,9 +95,10 @@
             // 
             // btnRegistration
             // 
+            this.btnRegistration.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnRegistration.Location = new System.Drawing.Point(30, 155);
             this.btnRegistration.Name = "btnRegistration";
-            this.btnRegistration.Size = new System.Drawing.Size(287, 42);
+            this.btnRegistration.Size = new System.Drawing.Size(300, 40);
             this.btnRegistration.TabIndex = 2;
             this.btnRegistration.Text = "Inscribir o quitar piloto";
             this.btnRegistration.UseVisualStyleBackColor = true;
@@ -104,9 +106,10 @@
             // 
             // btnHireDriver
             // 
+            this.btnHireDriver.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnHireDriver.Location = new System.Drawing.Point(30, 95);
             this.btnHireDriver.Name = "btnHireDriver";
-            this.btnHireDriver.Size = new System.Drawing.Size(156, 38);
+            this.btnHireDriver.Size = new System.Drawing.Size(300, 40);
             this.btnHireDriver.TabIndex = 1;
             this.btnHireDriver.Text = "Contratar piloto";
             this.btnHireDriver.UseVisualStyleBackColor = true;
@@ -114,9 +117,10 @@
             // 
             // btnNewDriver
             // 
+            this.btnNewDriver.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnNewDriver.Location = new System.Drawing.Point(30, 35);
             this.btnNewDriver.Name = "btnNewDriver";
-            this.btnNewDriver.Size = new System.Drawing.Size(156, 38);
+            this.btnNewDriver.Size = new System.Drawing.Size(300, 40);
             this.btnNewDriver.TabIndex = 0;
             this.btnNewDriver.Text = "Nuevo piloto";
             this.btnNewDriver.UseVisualStyleBackColor = true;
@@ -138,9 +142,10 @@
             // 
             // btnPenalizeEvent
             // 
+            this.btnPenalizeEvent.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnPenalizeEvent.Location = new System.Drawing.Point(30, 215);
             this.btnPenalizeEvent.Name = "btnPenalizeEvent";
-            this.btnPenalizeEvent.Size = new System.Drawing.Size(186, 40);
+            this.btnPenalizeEvent.Size = new System.Drawing.Size(300, 40);
             this.btnPenalizeEvent.TabIndex = 3;
             this.btnPenalizeEvent.Text = "Penalizar evento";
             this.btnPenalizeEvent.UseVisualStyleBackColor = true;
@@ -148,9 +153,10 @@
             // 
             // btnInvestigateEvent
             // 
+            this.btnInvestigateEvent.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnInvestigateEvent.Location = new System.Drawing.Point(30, 155);
             this.btnInvestigateEvent.Name = "btnInvestigateEvent";
-            this.btnInvestigateEvent.Size = new System.Drawing.Size(186, 42);
+            this.btnInvestigateEvent.Size = new System.Drawing.Size(300, 40);
             this.btnInvestigateEvent.TabIndex = 2;
             this.btnInvestigateEvent.Text = "Investigar evento";
             this.btnInvestigateEvent.UseVisualStyleBackColor = true;
@@ -158,9 +164,10 @@
             // 
             // btnReviewEvent
             // 
+            this.btnReviewEvent.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnReviewEvent.Location = new System.Drawing.Point(30, 95);
             this.btnReviewEvent.Name = "btnReviewEvent";
-            this.btnReviewEvent.Size = new System.Drawing.Size(165, 38);
+            this.btnReviewEvent.Size = new System.Drawing.Size(300, 40);
             this.btnReviewEvent.TabIndex = 1;
             this.btnReviewEvent.Text = "Revisar evento";
             this.btnReviewEvent.UseVisualStyleBackColor = true;
@@ -168,9 +175,10 @@
             // 
             // btnAddEvent
             // 
+            this.btnAddEvent.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnAddEvent.Location = new System.Drawing.Point(30, 35);
             this.btnAddEvent.Name = "btnAddEvent";
-            this.btnAddEvent.Size = new System.Drawing.Size(165, 38);
+            this.btnAddEvent.Size = new System.Drawing.Size(300, 40);
             this.btnAddEvent.TabIndex = 0;
             this.btnAddEvent.Text = "Añadir evento";
             this.btnAddEvent.UseVisualStyleBackColor = true;
