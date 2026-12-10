@@ -6,18 +6,17 @@ using F1Gest.Services;
 
 namespace F1GestGUI
 {
-    public partial class HireDriverForm : Form
+    public partial class HireDriverForm : F1GestFormBase
     {
-        private readonly IF1GestService service;
 
         public HireDriverForm()
         {
             InitializeComponent();
         }
 
-        public HireDriverForm(IF1GestService service) : this()
+        public HireDriverForm(IF1GestService service) : base(service)
         {
-            this.service = service;
+            InitializeComponent();
 
             this.Load += HireDriverForm_Load;
             btnNewDriver.Click += BtnNewDriver_Click;

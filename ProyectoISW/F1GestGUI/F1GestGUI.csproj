@@ -74,6 +74,12 @@
     <Compile Include="AddEventForm.Designer.cs">
       <DependentUpon>AddEventForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="F1GestFormBase.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="F1GestFormBase.Designer.cs">
+      <DependentUpon>F1GestFormBase.cs</DependentUpon>
+    </Compile>
     <Compile Include="HireDriverForm.cs">
       <SubType>Form</SubType>
     </Compile>

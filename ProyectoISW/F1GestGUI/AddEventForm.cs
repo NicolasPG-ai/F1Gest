@@ -3,18 +3,17 @@ using F1Gest.Services;
 
 namespace F1GestGUI
 {
-    public partial class AddEventForm : Form
+    public partial class AddEventForm : F1GestFormBase
     {
-        private readonly IF1GestService service;
 
         public AddEventForm()
         {
             InitializeComponent();
         }
 
-        public AddEventForm(IF1GestService service) : this()
+        public AddEventForm(IF1GestService service) : base(service)
         {
-            this.service = service;
+            InitializeComponent();
         }
     }
 }

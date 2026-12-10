@@ -5,18 +5,17 @@ using F1Gest.Services;
 
 namespace F1GestGUI
 {
-    public partial class MainForm : Form
+    public partial class MainForm : F1GestFormBase
     {
-        private readonly IF1GestService service;
 
         public MainForm()
         {
             InitializeComponent();
         }
 
-        public MainForm(IF1GestService service) : this()
+        public MainForm(IF1GestService service) : base(service)
         {
-            this.service = service;
+            InitializeComponent();
         }
 
         // CU1 - Nuevo piloto

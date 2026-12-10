@@ -3,18 +3,17 @@ using F1Gest.Services;
 
 namespace F1GestGUI
 {
-    public partial class AddDriverToRaceForm : Form
+    public partial class AddDriverToRaceForm : F1GestFormBase
     {
-        private readonly IF1GestService service;
 
         public AddDriverToRaceForm()
         {
             InitializeComponent();
         }
 
-        public AddDriverToRaceForm(IF1GestService service) : this()
+        public AddDriverToRaceForm(IF1GestService service) : base(service)
         {
-            this.service = service;
+            InitializeComponent();
         }
     }
 }

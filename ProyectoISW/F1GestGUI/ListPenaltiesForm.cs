@@ -7,18 +7,17 @@ using F1Gest.Services;
 
 namespace F1GestGUI
 {
-    public partial class ListPenaltiesForm : Form
+    public partial class ListPenaltiesForm : F1GestFormBase
     {
-        private readonly IF1GestService service;
 
         public ListPenaltiesForm()
         {
             InitializeComponent();
         }
 
-        public ListPenaltiesForm(IF1GestService service) : this()
+        public ListPenaltiesForm(IF1GestService service) : base(service)
         {
-            this.service = service;
+            InitializeComponent();
 
             // Asociar los eventos
             this.Load += ListPenaltiesForm_Load;

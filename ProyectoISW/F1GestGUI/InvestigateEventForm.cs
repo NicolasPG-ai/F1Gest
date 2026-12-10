@@ -7,18 +7,17 @@ using F1Gest.Services;
 
 namespace F1GestGUI
 {
-    public partial class InvestigateEventForm : Form
+    public partial class InvestigateEventForm : F1GestFormBase
     {
-        private readonly IF1GestService service;
 
         public InvestigateEventForm()
         {
             InitializeComponent();
         }
 
-        public InvestigateEventForm(IF1GestService service) : this()
+        public InvestigateEventForm(IF1GestService service) : base(service)
         {
-            this.service = service;
+            InitializeComponent();
 
             // Suscripción a eventos de controles
             this.Load += InvestigateEventForm_Load;

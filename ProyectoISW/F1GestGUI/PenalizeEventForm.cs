@@ -6,18 +6,17 @@ using F1Gest.Services;
 
 namespace F1GestGUI
 {
-    public partial class PenalizeEventForm : Form
+    public partial class PenalizeEventForm : F1GestFormBase
     {
-        private readonly IF1GestService service;
 
         public PenalizeEventForm()
         {
             InitializeComponent();
         }
 
-        public PenalizeEventForm(IF1GestService service) : this()
+        public PenalizeEventForm(IF1GestService service) : base(service)
         {
-            this.service = service;
+            InitializeComponent();
 
             this.Load += PenalizeEventForm_Load;
             cmbRaces.SelectedIndexChanged += CmbRaces_SelectedIndexChanged;
