@@ -124,6 +124,9 @@
     <Compile Include="ReviewEventForm.Designer.cs">
       <DependentUpon>ReviewEventForm.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="AddDriverToRaceForm.resx">
+      <DependentUpon>AddDriverToRaceForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="InvestigateEventForm.resx">
       <DependentUpon>InvestigateEventForm.cs</DependentUpon>
     </EmbeddedResource>

@@ -30,6 +30,9 @@ namespace F1Gest.Services
         // CU3 - Luis: Inscribir o quitar piloto
         void SetRaceRegistration(int raceId,
             string driverCode, bool register);
+        IEnumerable<Race> GetScheduledRaces();
+        IEnumerable<Driver> GetRegisteredDrivers(int raceId);
+        IEnumerable<Driver> GetEligibleDrivers(int raceId);
 
         // CU4 - Airam: Añadir evento
         Event AddEvent(int raceId, string description,
