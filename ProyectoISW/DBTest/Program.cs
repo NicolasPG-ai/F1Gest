@@ -58,6 +58,7 @@ namespace _3_DBTest
 
         Program()
         {
+            Console.WriteLine("Conectando a la base de datos...");
             IDAL dal = new EntityFrameworkDAL(new F1GestDbContext());
 
             CreateSampleDB(dal);
