@@ -1,5 +1,6 @@
 ﻿
 using System;
+using System.ComponentModel;
 using System.Linq;
 using System.Windows.Forms;
 using F1Gest.Entities;
@@ -9,6 +10,7 @@ namespace F1GestGUI
 {
     public partial class ListPenaltiesForm : F1GestFormBase
     {
+        private bool loadingRaces = false;
 
         public ListPenaltiesForm()
         {
@@ -19,63 +21,63 @@ namespace F1GestGUI
         {
             InitializeComponent();
 
-            // Asociar los eventos
             this.Load += ListPenaltiesForm_Load;
             btnConsult.Click += BtnConsult_Click;
             btnClose.Click += BtnClose_Click;
             cmbRaces.SelectedIndexChanged += CmbRaces_SelectedIndexChanged;
         }
 
-        // Cargar el formulario
         private void ListPenaltiesForm_Load(object sender, EventArgs e)
         {
             ConfigureGrid();
             LoadRaces();
         }
 
-        // Configurar las columnas de la tabla
+        // Configurar la tabla y su origen de datos
         private void ConfigureGrid()
         {
             dgvPenalties.Columns.Clear();
             dgvPenalties.AutoGenerateColumns = false;
 
-            dgvPenalties.Columns.Add("Lap", "Vuelta");
-            dgvPenalties.Columns.Add("TimeStamp", "Instante");
-            dgvPenalties.Columns.Add("Driver", "Piloto");
-            dgvPenalties.Columns.Add("Description", "Descripción");
-            dgvPenalties.Columns.Add("Application", "Aplicación");
-            dgvPenalties.Columns.Add("Type", "Tipo de castigo");
-            dgvPenalties.Columns.Add("Served", "Cumplido en carrera");
+            AddColumn("Lap", "Vuelta", 45);
+            AddColumn("TimeStamp", "Instante", 125);
+            AddColumn("Driver", "Piloto", 55);
+            AddColumn("Description", "Descripción", 180);
+            AddColumn("Application", "Aplicación", 85);
+            AddColumn("Type", "Tipo de castigo", 110);
+            AddColumn("Served", "Cumplido en carrera", 100);
 
-            // Distribuir el espacio de las columnas
             dgvPenalties.AutoSizeColumnsMode =
                 DataGridViewAutoSizeColumnsMode.Fill;
-
-            dgvPenalties.Columns["Lap"].FillWeight = 45;
-            dgvPenalties.Columns["TimeStamp"].FillWeight = 125;
-            dgvPenalties.Columns["Driver"].FillWeight = 55;
-            dgvPenalties.Columns["Description"].FillWeight = 180;
-            dgvPenalties.Columns["Application"].FillWeight = 85;
-            dgvPenalties.Columns["Type"].FillWeight = 110;
-            dgvPenalties.Columns["Served"].FillWeight = 100;
-
-            // Mantener el orden cronológico del servicio
-            foreach (DataGridViewColumn column in dgvPenalties.Columns)
-            {
-                column.SortMode =
-                    DataGridViewColumnSortMode.NotSortable;
-            }
 
             dgvPenalties.DefaultCellStyle.WrapMode =
                 DataGridViewTriState.True;
 
             dgvPenalties.AutoSizeRowsMode =
                 DataGridViewAutoSizeRowsMode.AllCells;
+
+            dgvPenalties.DataSource = bsPenalties;
         }
 
-        // Obtener todas las carreras disponibles
+        // Crear una columna vinculada a una propiedad
+        private void AddColumn(string name, string header, float weight)
+        {
+            DataGridViewTextBoxColumn column =
+                new DataGridViewTextBoxColumn();
+
+            column.Name = name;
+            column.HeaderText = header;
+            column.DataPropertyName = name;
+            column.FillWeight = weight;
+            column.SortMode = DataGridViewColumnSortMode.NotSortable;
+
+            dgvPenalties.Columns.Add(column);
+        }
+
+        // Cargar las carreras disponibles
         private void LoadRaces()
         {
+            loadingRaces = true;
             btnConsult.Enabled = false;
 
             try
@@ -94,9 +96,11 @@ namespace F1GestGUI
                 cmbRaces.DataSource = races;
                 cmbRaces.SelectedIndex = -1;
 
+                ClearResults();
+
                 if (races.Count == 0)
                 {
-                    MessageBox.Show(
+                    MessageBox.Show(this,
                         "No hay carreras disponibles.",
                         "Información",
                         MessageBoxButtons.OK,
@@ -105,65 +109,92 @@ namespace F1GestGUI
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
+                MessageBox.Show(this,
                     "Error al cargar las carreras: " + ex.Message,
                     "Error",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             }
+            finally
+            {
+                loadingRaces = false;
+                btnConsult.Enabled = cmbRaces.SelectedIndex >= 0;
+            }
         }
 
-        // Limpiar los resultados al cambiar de carrera
+        // Limpiar los resultados
+        private void ClearResults()
+        {
+            bsPenalties.DataSource = null;
+            lblTotal.Text = "Total de sanciones: 0";
+        }
+
+        // Consultar automáticamente al seleccionar una carrera
         private void CmbRaces_SelectedIndexChanged(
             object sender, EventArgs e)
         {
-            dgvPenalties.Rows.Clear();
-            lblTotal.Text = "Total de sanciones: 0";
+            if (loadingRaces)
+                return;
+
+            ClearResults();
+
             btnConsult.Enabled = cmbRaces.SelectedIndex >= 0;
+
+            if (btnConsult.Enabled)
+                LoadPenalties(false);
         }
 
-        // Consultar las sanciones de la carrera seleccionada
+        // Permitir también actualizar mediante el botón Consultar
         private void BtnConsult_Click(object sender, EventArgs e)
         {
+            LoadPenalties(true);
+        }
+
+        // Obtener y vincular las sanciones
+        private void LoadPenalties(bool showEmptyMessage)
+        {
             if (!(cmbRaces.SelectedValue is int raceId))
-            {
-                MessageBox.Show(
-                    "Selecciona una carrera.",
-                    "Aviso",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
-
                 return;
-            }
 
-            dgvPenalties.Rows.Clear();
-            lblTotal.Text = "Total de sanciones: 0";
+            ClearResults();
 
             try
             {
                 var penalties = service.GetRacePenalties(raceId)
                     .ToList();
 
+                BindingList<object> bindingList =
+                    new BindingList<object>();
+
                 foreach (Penalty p in penalties)
                 {
-                    dgvPenalties.Rows.Add(
-                        p.NotedEvent.Lap,
-                        p.NotedEvent.TimeStamp.ToString(
-                            "dd/MM/yyyy HH:mm:ss"),
-                        p.Participation.Contract.Driver.Code,
-                        p.NotedEvent.Description,
-                        p.Application.ToString(),
-                        p.Type.ToString(),
-                        p.ServedDuringRace ? "Sí" : "No"
-                    );
+                    bindingList.Add(new
+                    {
+                        Lap = p.NotedEvent.Lap,
+
+                        TimeStamp = p.NotedEvent.TimeStamp
+                            .ToString("dd/MM/yyyy HH:mm:ss"),
+
+                        Driver = p.Participation.Contract.Driver.Code,
+
+                        Description = p.NotedEvent.Description,
+
+                        Application = p.Application.ToString(),
+
+                        Type = p.Type.ToString(),
+
+                        Served = p.ServedDuringRace ? "Sí" : "No"
+                    });
                 }
 
-                lblTotal.Text =
-                    "Total de sanciones: " + penalties.Count;
+                bsPenalties.DataSource = bindingList;
 
-                if (penalties.Count == 0)
+                lblTotal.Text =
+                    "Total de sanciones: " + bindingList.Count;
+
+                if (bindingList.Count == 0 && showEmptyMessage)
                 {
-                    MessageBox.Show(
+                    MessageBox.Show(this,
                         "No hay pilotos sancionados en esta carrera.",
                         "Información",
                         MessageBoxButtons.OK,
@@ -172,9 +203,9 @@ namespace F1GestGUI
             }
             catch (ServiceException ex)
             {
-                dgvPenalties.Rows.Clear();
+                ClearResults();
 
-                MessageBox.Show(
+                MessageBox.Show(this,
                     ex.Message,
                     "Error de negocio",
                     MessageBoxButtons.OK,
@@ -182,9 +213,9 @@ namespace F1GestGUI
             }
             catch (Exception ex)
             {
-                dgvPenalties.Rows.Clear();
+                ClearResults();
 
-                MessageBox.Show(
+                MessageBox.Show(this,
                     "Error inesperado: " + ex.Message,
                     "Error",
                     MessageBoxButtons.OK,
@@ -192,7 +223,6 @@ namespace F1GestGUI
             }
         }
 
-        // Cerrar el formulario
         private void BtnClose_Click(object sender, EventArgs e)
         {
             Close();

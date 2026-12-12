@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.lblTitle = new System.Windows.Forms.Label();
             this.lblRace = new System.Windows.Forms.Label();
             this.lblTotal = new System.Windows.Forms.Label();
@@ -35,7 +36,9 @@
             this.btnConsult = new System.Windows.Forms.Button();
             this.dgvPenalties = new System.Windows.Forms.DataGridView();
             this.btnClose = new System.Windows.Forms.Button();
+            this.bsPenalties = new System.Windows.Forms.BindingSource(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.dgvPenalties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.bsPenalties)).BeginInit();
             this.SuspendLayout();
             // 
             // lblTitle
@@ -135,6 +138,7 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "F1Gest - Listado de sanciones";
             ((System.ComponentModel.ISupportInitialize)(this.dgvPenalties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.bsPenalties)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -149,5 +153,6 @@
         private System.Windows.Forms.Button btnConsult;
         private System.Windows.Forms.DataGridView dgvPenalties;
         private System.Windows.Forms.Button btnClose;
+        private System.Windows.Forms.BindingSource bsPenalties;
     }
 }
