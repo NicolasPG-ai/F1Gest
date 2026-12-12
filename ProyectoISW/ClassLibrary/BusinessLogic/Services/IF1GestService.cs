@@ -40,6 +40,8 @@ namespace F1Gest.Services
             IncidentType incidentType,
             IEnumerable<int> participationIds);
 
+        IEnumerable<Participation> GetRaceParticipants(int raceId);
+
         // CU5 - Airam: Revisar evento
         void ReviewEvent(int notedEventId,
             UnderInvestigation decision);

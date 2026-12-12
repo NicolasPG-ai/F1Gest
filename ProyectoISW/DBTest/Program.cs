@@ -389,6 +389,4 @@ namespace _3_DBTest
             }
         }
     }
-
->>>>>>> 917eb1e0377f9b3a178b1081978b81bc6caf427a
 }

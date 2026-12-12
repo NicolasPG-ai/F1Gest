@@ -22,17 +22,5 @@ namespace F1Gest.Entities
         [Required]
         public virtual Race Race { get; set; }
 
-        
-        public void AddParticipant(Participation aParticipation)
-        {
-            if (InvolvedParticipants == null)
-            {
-                InvolvedParticipants = new List<Participation>();
-            }
-            if (aParticipation != null && !InvolvedParticipants.Contains(aParticipation))
-            {
-                InvolvedParticipants.Add(aParticipation);
-            }
-        }
     }
 }
