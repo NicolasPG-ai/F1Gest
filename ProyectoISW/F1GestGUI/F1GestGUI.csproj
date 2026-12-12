@@ -127,6 +127,9 @@
     <EmbeddedResource Include="AddDriverToRaceForm.resx">
       <DependentUpon>AddDriverToRaceForm.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="AddEventForm.resx">
+      <DependentUpon>AddEventForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="InvestigateEventForm.resx">
       <DependentUpon>InvestigateEventForm.cs</DependentUpon>
     </EmbeddedResource>
@@ -148,6 +151,9 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="ReviewEventForm.resx">
+      <DependentUpon>ReviewEventForm.cs</DependentUpon>
+    </EmbeddedResource>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
