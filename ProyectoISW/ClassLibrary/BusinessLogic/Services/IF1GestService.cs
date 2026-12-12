@@ -44,7 +44,9 @@ namespace F1Gest.Services
 
         // CU5 - Airam: Revisar evento
         void ReviewEvent(int notedEventId,
-            UnderInvestigation decision);
+        UnderInvestigation decision);
+
+        IEnumerable<Noted> GetPendingReviewEvents(int raceId);
 
         // CU6 - Nico: Investigar evento
         Penalty InvestigateEvent(int notedEventId,

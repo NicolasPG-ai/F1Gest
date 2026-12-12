@@ -109,22 +109,38 @@ namespace F1Gest.Services
         public void ReviewEvent(int notedEventId,
             UnderInvestigation decision)
         {
+            
+            Noted notedEvent = dal.GetById<Event>(notedEventId) as Noted;
 
-            Noted notedEvent = dal.GetById<Noted>(notedEventId);
             if (notedEvent == null)
             {
-                throw new ServiceException($"El evento anotado con ID {notedEventId} no existe.");
+                throw new ServiceException(
+                    $"El evento anotado con ID {notedEventId} no existe.");
             }
 
+            
+            notedEvent.Review(decision);
 
-            if (decision == UnderInvestigation.None)
-            {
-                throw new ServiceException("La decisión de revisión debe ser 'Yes' o 'NotNecessary'.");
-            }
-
-
-            notedEvent.Investigated = decision;
+            
             dal.Commit();
+        }
+
+        // CU5 - Obtener eventos pendientes de revisión
+        public IEnumerable<Noted> GetPendingReviewEvents(int raceId)
+        {
+            
+            if (!dal.Exists<Race>(raceId))
+            {
+                throw new ServiceException(
+                    "La carrera indicada no existe.");
+            }
+
+            
+            return dal.GetWhere<Noted>(e =>
+                    e.Race.Id == raceId &&
+                    e.Investigated == UnderInvestigation.None)
+                .OrderBy(e => e.TimeStamp)
+                .ToList();
         }
     }
 }
