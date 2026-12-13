@@ -64,6 +64,12 @@ namespace F1GestGUI
 
                 cmbIncidentType.SelectedItem = IncidentType.None;
 
+                
+                // Configurar el formato de fecha y hora
+                dtpTimeStamp.Format = DateTimePickerFormat.Custom;
+                dtpTimeStamp.CustomFormat = "dd/MM/yyyy HH:mm:ss";
+                dtpTimeStamp.ShowUpDown = false;
+
                 // Fecha y hora actual por defecto
                 dtpTimeStamp.Value = DateTime.Now;
 

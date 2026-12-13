@@ -34,7 +34,19 @@ namespace F1GestGUI
             {
                 // Cargar carreras
                 var races = service.GetAllRaces().ToList();
-                cmbRaces.DisplayMember = "Name";
+
+                cmbRaces.FormattingEnabled = true;
+                cmbRaces.DisplayMember = "";
+
+                cmbRaces.Format += (s, args) =>
+                {
+                    if (args.ListItem is Race race)
+                    {
+                        args.Value =
+                            $"{race.Circuit.Name} - {race.Date:dd/MM/yyyy}";
+                    }
+                };
+
                 cmbRaces.ValueMember = "Id";
                 cmbRaces.DataSource = races;
 

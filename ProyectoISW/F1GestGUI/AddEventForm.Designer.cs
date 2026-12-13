@@ -127,9 +127,10 @@
             // dtpTimeStamp
             // 
             this.dtpTimeStamp.CustomFormat = "dd/MM/yyyy HH:mm:ss";
+            this.dtpTimeStamp.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpTimeStamp.Location = new System.Drawing.Point(382, 275);
             this.dtpTimeStamp.Name = "dtpTimeStamp";
-            this.dtpTimeStamp.Size = new System.Drawing.Size(200, 22);
+            this.dtpTimeStamp.Size = new System.Drawing.Size(260, 22);
             this.dtpTimeStamp.TabIndex = 9;
             // 
             // lblDescription
