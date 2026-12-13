@@ -9,32 +9,62 @@ namespace F1Gest.Services
     public partial class F1GestService
     {
         // CU6 - Investigar evento
+        // CU6 - Investigar evento
         public Penalty InvestigateEvent(int notedEventId,
             int participationId, bool sanctionRequired,
             PenaltyApplication application, PenaltyType type)
         {
-            // Si merece castigo, se invoca directamente el CU7
+            // Si merece castigo, se invoca el CU7
             if (sanctionRequired)
             {
-                return PunishEvent(notedEventId, participationId, application, type);
+                return PunishEvent(
+                    notedEventId,
+                    participationId,
+                    application,
+                    type);
             }
 
-            Noted notedEvent = ValidateAndGetNotedEvent(notedEventId);
+            Noted notedEvent =
+                ValidateAndGetNotedEvent(notedEventId);
 
+            // Obtener una participación asociada al evento
+            Participation participation = notedEvent
+                .InvolvedParticipants
+                .OrderBy(p => p.Id)
+                .FirstOrDefault();
+
+            if (participation == null)
+            {
+                throw new ServiceException(
+                    "El evento no tiene participantes asociados.");
+            }
+
+            // Crear una resolución sin castigo
             Penalty noActionPenalty = new Penalty(
                 PenaltyApplication.None,
                 PenaltyType.NoFurtherAction,
                 notedEvent,
-                null
+                participation
             );
 
             notedEvent.Penalty = noActionPenalty;
 
-            dal.Insert<Penalty>(noActionPenalty);
-            dal.Commit();
+            try
+            {
+                dal.Insert<Penalty>(noActionPenalty);
+                dal.Commit();
+            }
+            catch (Exception ex)
+            {
+                notedEvent.Penalty = null;
+                dal.Rollback();
+
+                throw new ServiceException(
+                    "No se ha podido resolver la investigación: "
+                    + ex.Message);
+            }
 
             return noActionPenalty;
-
         }
 
         // CU7 - Castigar evento
