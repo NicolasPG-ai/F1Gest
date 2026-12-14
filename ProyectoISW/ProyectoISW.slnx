@@ -6,7 +6,6 @@
     <Project Path="F1GestGUI/F1GestGUI.csproj" Id="4c4c1944-5700-4d7d-b480-6997cfe9e2bc" />
   </Folder>
   <Folder Name="/Testing/">
-    <File Path="Class2.cs" />
     <Project Path="DBTest/DBTest.csproj" Id="fdcdbc49-1248-4ed5-9be3-29d233de1543" />
     <Project Path="F1GestObjectDesignTest/F1GestObjectDesignTest/F1GestObjectDesignTest.csproj" Id="bbe806a5-5479-45b0-9844-2921b7625f59" />
     <Project Path="F1GestPersistenceTests/F1GestPersistenceTests.csproj" Id="1a2e4f3d-9b7c-4e2a-8f1d-6c5b3a9e2d40" />
