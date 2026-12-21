@@ -1,20 +1,38 @@
-# Introduction 
-TODO: Give a short introduction of your project. Let this section explain the objectives or the motivation behind this project. 
+# F1Gest
 
-# Getting Started
-TODO: Guide users through getting your code up and running on their own system. In this section you can talk about:
-1.	Installation process
-2.	Software dependencies
-3.	Latest releases
-4.	API references
+A **C# Windows Forms** desktop application built with **Entity Framework** for managing Formula 1 race operations and penalty tracking. Developed as part of the *Software Engineering* course at **Universitat Politècnica de València (UPV)**.
 
-# Build and Test
-TODO: Describe and show how to build your code and run the tests. 
+## Overview
 
-# Contribute
-TODO: Explain how other users and developers can contribute to make your code better. 
+F1Gest provides a structured domain model and relational persistence layer to manage Formula 1 entities, race events, and penalty records through a desktop interface.
 
-If you want to learn more about creating good readme files then refer the following [guidelines](https://docs.microsoft.com/en-us/azure/devops/repos/git/create-a-readme?view=azure-devops). You can also seek inspiration from the below readme files:
-- [ASP.NET Core](https://github.com/aspnet/Home)
-- [Visual Studio Code](https://github.com/Microsoft/vscode)
-- [Chakra Core](https://github.com/Microsoft/ChakraCore)
+## Tech Stack
+
+* **Language:** C#
+* **Framework:** .NET / Windows Forms
+* **ORM / Persistence:** Entity Framework
+
+## Key Features
+
+* Management of Formula 1 race data and penalty records.
+* Object-oriented domain modeling and relational database persistence via Entity Framework.
+* Desktop UI designed for structured data entry, querying, and validation.
+
+## Getting Started
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/<your-username>/F1Gest.git
+   ```
+2. Open the `.sln` solution file in **Visual Studio**.
+3. Restore NuGet packages (Entity Framework dependencies).
+4. Update the database connection string in `App.config` if needed, then build and run the project (`F5`).
+
+## Screenshots
+
+<!-- Add 1-2 screenshots of the Windows Forms UI in a docs/ folder --> <!-- ![Main Interface](docs/screenshot-main.png) -->
+
+## Context
+
+University project — *Software Engineering*, BSc in Computer Engineering (UPV).
