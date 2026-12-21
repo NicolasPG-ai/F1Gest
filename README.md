@@ -29,9 +29,6 @@ F1Gest provides a structured domain model and relational persistence layer to ma
 3. Restore NuGet packages (Entity Framework dependencies).
 4. Update the database connection string in `App.config` if needed, then build and run the project (`F5`).
 
-## Screenshots
-
-<!-- Add 1-2 screenshots of the Windows Forms UI in a docs/ folder --> <!-- ![Main Interface](docs/screenshot-main.png) -->
 
 ## Context
 
